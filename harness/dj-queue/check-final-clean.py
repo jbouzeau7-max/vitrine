@@ -33,11 +33,16 @@ for path in sources.rglob('*'):
                    'SGDJArtworkTracePaint(', 'sampleDJCapCost('):
         assert symbol not in text, f'{symbol} remains in {path.relative_to(root)}'
 
-queue = (sources/'Shared/Player/DJQueue.x').read_text()
-assert 'if (boundURI.length && ![boundURI isEqualToString:kDJContext])' in queue
+queue_path = sources/'Shared/Player/DJQueue.x'
+queue = queue_path.read_text()
+for include in ('DJQueueState.inc', 'DJQueuePlayback.inc', 'DJQueueTransitions.inc', 'DJQueueHistory.inc'):
+    queue += '\n' + (queue_path.parent/include).read_text()
+assert 'static BOOL isDJSession(SPTPlayerState *state)' in queue
+assert 'if ([context isEqualToString:kDJContext]) return YES;' in queue
+assert 'state.track.metadata[@"segment"] != nil' in queue
 native = (sources/'Native/NowPlaying/DJQueueButton.m').read_text()
 redesigned = (sources/'Redesigned/NowPlaying/DJQueueButton.m').read_text()
 assert 'glassButtonConfiguration' not in native + redesigned
 assert 'SGDJNativeDrawNextSet' in native
 assert 'SGRDJQueueDrawNextSet' in redesigned
-print('PR #227: temporary diagnostics removed, normal driver and flat buttons preserved')
+print('PR #227: temporary diagnostics removed, current DJ session guard and flat buttons preserved')

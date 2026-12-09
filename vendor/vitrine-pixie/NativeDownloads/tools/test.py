@@ -266,7 +266,9 @@ def main():
     report = {"host": platform.platform(), "production_target": f"Vitrine b16 / Spotify 9.1.90 / Pixie {PROFILE['pixie_version']}", "sanitizers": not args.no_sanitize, "device_runtime_tested": False, "counts": counts, "results": results}
     (build / "results.json").write_text(json.dumps(report, indent=2) + "\n")
     print(f"Results: {counts}; {build / 'results.json'}", flush=True)
-    return 1 if counts["FAIL"] or not counts["PASS"] else 0
+    # An unsupported host is an explicit, recorded SKIP state. It must not
+    # make Linux CI fail merely because native fixtures require macOS/Xcode.
+    return 1 if counts["FAIL"] else 0
 
 
 if __name__ == "__main__":

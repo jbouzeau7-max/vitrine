@@ -15,8 +15,11 @@ for part in parts:
 assert 'SGDJQueueNextSetTapped' in main
 assert 'SGDJNativeDrawNextSet' in main and 'SGRDJQueueDrawNextSet' in main
 code = '\n'.join([main]+[(player/p).read_text() for p in parts])
-assert 'if (boundURI.length && ![boundURI isEqualToString:kDJContext])' in code
-assert 'id boundContext = [request respondsToSelector:@selector(contextURI)]' in code
+assert 'static BOOL isDJSession(SPTPlayerState *state)' in code
+assert 'if ([context isEqualToString:kDJContext]) return YES;' in code
+assert 'state.track.metadata[@"segment"] != nil' in code
+assert 'NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:url];' in code
+assert 'dataTaskWithRequest:request completionHandler:' in code
 assert 'DJ future tracks when the user switches' in code
 assert 'sampleDJCapCost' not in code
 assert 'SGDJQueueDiagnostics' not in code

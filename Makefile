@@ -39,4 +39,15 @@ check:    ## run repository checks that do not require Xcode, Theos, an IPA or a
 	@python3 scripts/check-languages.py tweak/Sources
 	@find scripts harness vendor/vitrine-pixie -type f -name '*.sh' -print0 | xargs -0 -r -n1 bash -n
 	@find scripts harness vendor/vitrine-pixie -type f -name '*.py' -print0 | xargs -0 -r -n1 python3 -m py_compile
+	@python3 harness/dj-artwork/check-identity.py
+	@python3 harness/dj-artwork/check-performance.py
+	@python3 harness/dj-artwork/check-publisher.py
+	@python3 harness/dj-artwork/check.py
+	@python3 harness/dj-next-segment/check.py
+	@python3 harness/dj-pick/check.py
+	@python3 harness/dj-queue/check-final-clean.py
+	@python3 harness/dj-queue/structure.py
+	@python3 harness/dj-queue/check.py
+	@python3 harness/home-dj-cache/check.py
+	@tmp=$$(mktemp -d); trap 'rm -rf "$$tmp"' EXIT; python3 vendor/vitrine-pixie/NativeDownloads/tools/test.py --build "$$tmp"
 	@echo 'repository checks passed'
