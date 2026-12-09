@@ -49,5 +49,6 @@ check:    ## run repository checks that do not require Xcode, Theos, an IPA or a
 	@python3 harness/dj-queue/structure.py
 	@python3 harness/dj-queue/check.py
 	@python3 harness/home-dj-cache/check.py
+	@python3 harness/repositories/check.py
 	@tmp=$$(mktemp -d); trap 'rm -rf "$$tmp"' EXIT; python3 vendor/vitrine-pixie/NativeDownloads/tools/test.py --build "$$tmp"
 	@echo 'repository checks passed'

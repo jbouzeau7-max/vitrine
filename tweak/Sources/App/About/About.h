@@ -47,6 +47,7 @@ NSString *SGUpdateStatus(void);
 void SGCheckForUpdate(BOOL force);
 UIViewController *SGUpdatePage(void);   // UpdatePage.m: the state and the changelog
 UIViewController *SGLicensesPage(void); // Licenses.m: the mod's license and the third-party ones it ships
+UIViewController *SGRepositoriesPage(void); // Repositories.m: public sideloading repositories
 
 // UpdateNotice.m: the sheet a release newer than this build brings on its own, a few seconds after
 // Spotify comes up, once per release. Watched from the settings %ctor; the switch is on the Updates
