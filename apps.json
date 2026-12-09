@@ -1,6 +1,6 @@
 {
   "name": "Vitrine",
   "identifier": "com.jbouzeau7-max.vitrine.source",
-  "sourceURL": "https://raw.githubusercontent.com/jbouzeau7-max/vitrine/main/apps.json",
+  "sourceURL": "https://github.com/jbouzeau7-max/vitrine/raw/refs/heads/main/apps.json",
   "apps": []
 }
