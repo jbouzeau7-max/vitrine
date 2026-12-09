@@ -58,13 +58,20 @@ def literals(sources):
 
 
 def main():
+    if len(sys.argv) != 2:
+        print(f'usage: {pathlib.Path(sys.argv[0]).name} <Sources dir>', file=sys.stderr)
+        return 2
     sources = pathlib.Path(sys.argv[1])
+    if not sources.is_dir():
+        print(f'check-languages: sources directory not found: {sources}', file=sys.stderr)
+        return 2
     tables, errors = {}, []
     for path in sorted((sources / 'Core' / 'Languages').glob('*.m')):
         tables[path.name], found = read(path)
         errors += found
     if not tables:
-        sys.exit('check-languages: no tables found')
+        print('check-languages: no tables found', file=sys.stderr)
+        return 1
     every = set().union(*tables.values())
     for name, pairs in tables.items():
         for english in sorted(every - set(pairs)):
@@ -73,9 +80,11 @@ def main():
     for english in stale:
         print(f'check-languages: warning: "{english}" is not a string in the sources', file=sys.stderr)
     if errors:
-        sys.exit('\n'.join(f'check-languages: {error}' for error in errors))
+        print('\n'.join(f'check-languages: {error}' for error in errors), file=sys.stderr)
+        return 1
     print(f'check-languages: {len(tables)} tables, {len(every)} lines each, {len(stale)} not in the sources')
+    return 0
 
 
 if __name__ == '__main__':
-    main()
+    raise SystemExit(main())

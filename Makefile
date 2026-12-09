@@ -16,7 +16,7 @@ PIXIE_ARG := $(if $(filter 1,$(PIXIE)),--pixie,)
 DEV_NAME ?= spoti.dev
 DEV_ICON ?= docs/icon.png
 
-.PHONY: build release install quick trees session log flags
+.PHONY: build release install quick trees session log flags check
 build:    ## FLEX + glass IPA into out/
 	./scripts/pipeline.sh $(IPA) $(PIXIE_ARG)
 release:  ## glass only, no FLEX (PIXIE=1 to build Pixie in)
@@ -33,3 +33,10 @@ log:     ## stream the tweak's log lines from the phone
 	./scripts/dump-log.sh
 flags:    ## regenerate tweak/Sources/Shared/Flags/SGFlagList.m, Spotify's remote-config flags, from the IPA
 	./scripts/extract-flags.py $(IPA)
+
+check:    ## run repository checks that do not require Xcode, Theos, an IPA or a device
+	@./scripts/check-layers.sh tweak/Sources
+	@python3 scripts/check-languages.py tweak/Sources
+	@find scripts harness vendor/vitrine-pixie -type f -name '*.sh' -print0 | xargs -0 -r -n1 bash -n
+	@find scripts harness vendor/vitrine-pixie -type f -name '*.py' -print0 | xargs -0 -r -n1 python3 -m py_compile
+	@echo 'repository checks passed'
