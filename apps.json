@@ -1,6 +1,10 @@
 {
-  "name": "Vitrine",
-  "identifier": "com.jbouzeau7-max.vitrine.source",
-  "sourceURL": "https://cdn.jsdelivr.net/gh/jbouzeau7-max/vitrine@main/apps.json",
+  "name": "Vitrine Repository",
+  "identifier": "com.jbouzeau7-max.vitrine-repo",
+  "subtitle": "Vitrine Spotify IPA source",
+  "description": "Official Vitrine source for KSign. Applications will appear here when a public Vitrine IPA is released.",
+  "iconURL": "https://raw.githubusercontent.com/jbouzeau7-max/vitrine/da41998/apps.json",
+  "website": "https://github.com/jbouzeau7-max/vitrine",
+  "tintColor": "8A2BE2",
   "apps": []
 }
